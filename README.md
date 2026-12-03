@@ -4,8 +4,13 @@
 
 # AI Bridge
 
-[![Licence](https://img.shields.io/badge/licence-PolyForm%20Noncommercial%201.0.0-3f7a52?style=flat-square)](LICENSE)
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="ai-bridge — A VS Code extension that brings web-chat AI models into the editor, so you can work without leaving the code." width="100%">
+</p>
+<!-- visual:end -->
 
+[![Licence](https://img.shields.io/badge/licence-PolyForm%20Noncommercial%201.0.0-3f7a52?style=flat-square)](LICENSE)
 
 ![Screenshot](docs/shot.png)
 **Your browser's AI, inside VS Code. No API key, no second subscription.**
