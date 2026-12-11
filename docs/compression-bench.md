@@ -19,6 +19,11 @@ on realistic inputs. Fidelity checks that numbers, negations and code fences sur
 
 **Total: 1997 → 1687 tokens (16% saved).**
 
+> **The counter is now the same one the reader uses.** Until 2026-12-11 the repo bundle was
+> budgeted with `chars/4` while this document and the UI used `max(chars/4, words×1.35)`.
+> Every figure above was measured with the conservative counter; the reader now applies it
+> too, so the bundle figure describes what ships.
+
 ## Trimming the boot
 
 The boot is sent on every failover and compression cannot touch it (⇣0% — it is already

@@ -1,4 +1,5 @@
 export * from './types';
+export * from './text/tokens';
 export * from './control';
 export * from './diagnostics';
 export * from './protocol';

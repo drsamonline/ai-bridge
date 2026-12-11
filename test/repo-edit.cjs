@@ -20,7 +20,8 @@ const os = require('node:os');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
-const { RepoReader, queryTerms, extractSignatures } = require('../shared/dist/repo/reader.js');
+const { RepoReader, queryTerms, extractSignatures, estimateTokens } = require('../shared/dist/repo/reader.js');
+const { countTokens } = require('../extension/dist/text/tokens.js');
 const { EditApplier, sha, lineDelta } = require('../extension/dist/repo/applier.js');
 const { parseProposal, summarise } = require('../extension/dist/repo/proposal.js');
 const { isEditablePath } = require('../shared/dist/repo/ports.js');
@@ -576,6 +577,36 @@ async function main() {
     const d = lineDelta('a\nb\nc', 'a\nB\nc');
     assert.deepStrictEqual(d, { added: 1, removed: 1 });
   });
+  // ---- one token counter, not two -------------------------------------------
+  //
+  // The reader used to carry its own `chars/4` while the UI and the compression
+  // benchmark used `max(chars/4, words×1.35)`. The bundle budget — the largest token
+  // consumer in the product — was therefore enforced with a different number than the
+  // one every published figure was measured with.
+  check('the reader and the extension count tokens identically', () => {
+    const shortWords = 'one two three four five six seven eight nine ten a b c d e';
+    assert.strictEqual(estimateTokens(shortWords), countTokens(shortWords));
+    const prose = 'The repo reader indexes the workspace and ranks files against the question.';
+    assert.strictEqual(estimateTokens(prose), countTokens(prose));
+  });
+
+  check('short-word text counts higher than chars/4 (the case that was wrong)', () => {
+    const shortWords = 'a b c d e f g h i j k l m n o p';
+    const naive = Math.ceil(shortWords.length / 4);
+    assert.ok(estimateTokens(shortWords) > naive,
+      `expected more than ${naive} for short-word text, got ${estimateTokens(shortWords)}`);
+  });
+
+  check('a bundle budget is enforced with the conservative number', () => {
+    // 400 short tokens are ~400*1.35 by the real counter and ~1200/4 by the naive one.
+    const body = Array.from({ length: 300 }, (_, i) => `k${i} v`).join('\n');
+    const conservative = countTokens(body);
+    const naive = Math.ceil(body.length / 4);
+    assert.ok(conservative >= naive);
+    assert.strictEqual(estimateTokens(body), conservative,
+      'the reader must report the same number the budget is checked against');
+  });
+
   check('sha is stable and short', () => {
     assert.strictEqual(sha('x'), sha('x'));
     assert.strictEqual(sha('x').length, 16);

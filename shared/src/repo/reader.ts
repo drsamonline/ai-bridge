@@ -15,6 +15,7 @@
 
 import type { FsPort, SearchHit } from './ports';
 import { isEditablePath } from './ports';
+import { countTokens } from '../text/tokens';
 
 export interface BundleFile {
   path: string;
@@ -44,9 +45,12 @@ export interface ReaderOptions {
   bodyLimitBytes?: number;
 }
 
-export function estimateTokens(text: string): number {
-  return Math.ceil(text.length / 4);
-}
+/**
+ * @deprecated Use `countTokens` from `shared/src/text/tokens`. Kept as a re-export so a
+ * caller that still imports this name gets the conservative number rather than the naive
+ * one — the whole point of the fix is that there is no longer a second definition.
+ */
+export const estimateTokens = countTokens;
 
 /** Top-level declaration lines, per language family. */
 export function extractSignatures(text: string, path = ''): string[] {

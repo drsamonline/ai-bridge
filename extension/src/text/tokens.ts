@@ -1,15 +1,10 @@
 /**
- * Token counting, in one place.
+ * Token counting, in one place — now literally one place.
  *
- * Deliberately conservative: the larger of chars/4 and words×1.35. A real
- * tokenizer usually returns less, so budgets enforced with this number are safe.
- * Lives in its own module so both the boot builder and the compressor share one
- * definition (and so the compressor's worker stays dependency-free).
+ * The definition moved to `shared/src/text/tokens.ts` so the repo reader can use the same
+ * counter as the boot builder and the compressor. This module re-exports it through the
+ * shared package, which is how every other extension file already imports shared code —
+ * a relative `../../../shared/src/...` path does not survive compilation (dist/ is two
+ * levels shallower than src/).
  */
-
-export function countTokens(text: string): number {
-  if (!text) return 0;
-  const chars = Math.ceil(text.length / 4);
-  const words = text.trim().split(/\s+/).length;
-  return Math.max(chars, Math.ceil(words * 1.35));
-}
+export { countTokens } from '@ai-bridge/shared';

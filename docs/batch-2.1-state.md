@@ -1,6 +1,6 @@
 # Batch 2.1 — state schema, gzip persistence, T1 worker
 
-Generated: 2026-10-30T09:12:56.892Z
+Generated: 2026-12-11T09:09:27.037Z
 Node v20.20.2 · worker: inline
 
 Acceptance: **10 turns → `state.full.json.gz` with deltas.**
@@ -69,7 +69,7 @@ snapshots     2
 ## Turn latency (T1 in the worker, per turn)
 
 ```
-min 5 ms · median 8 ms · max 17 ms
+min 1 ms · median 1 ms · max 273 ms
 ```
 
 ## Delta ops observed

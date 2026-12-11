@@ -1,6 +1,6 @@
 # Batch 1.2 — RepoReader + EditApplier acceptance evidence
 
-Generated: 2026-10-30T09:12:43.460Z
+Generated: 2026-12-11T09:09:05.936Z
 Core modules run against a real temp repo through a `node:fs` port; no VS Code,
 no browser, no model. Every assertion is against bytes on disk.
 
@@ -28,6 +28,7 @@ PASS  apply succeeds
 PASS  apply used ONE batch (single WorkspaceEdit)
 PASS  that batch carried all three files
 PASS  the rename landed on disk
+PASS  the file map is keyed POSIX-style, so these checks run on Windows too
 PASS  a rejected proposal changes nothing on disk
 PASS  a rejected proposal never calls the apply port
 PASS  the plan was still available to review
@@ -57,10 +58,13 @@ PASS  context gate: "what does `MAX_LENGTH` do" → attach
 PASS  context gate: "add a test for the parser" → attach
 PASS  the gate explains itself
 PASS  lineDelta counts a clean one-line change
+PASS  the reader and the extension count tokens identically
+PASS  short-word text counts higher than chars/4 (the case that was wrong)
+PASS  a bundle budget is enforced with the conservative number
 PASS  sha is stable and short
 ```
 
-Result: 51/51 passed.
+Result: 55/55 passed.
 
 ## The acceptance scenario
 

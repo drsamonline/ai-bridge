@@ -140,6 +140,11 @@ Compression helps on verbose prose and repo context, and does nothing for terse 
 saving is **not sending context that isn't needed**: repo context is attached only when the question
 names a file, a symbol or a code term, which avoids a 500–900 token bundle on chatty prompts.
 
+One counter, everywhere: `max(chars/4, words×1.35)`, from `shared/src/text/tokens.ts`. Until
+2026-12-11 the repo reader used a plain `chars/4` for its budget while this table was measured
+with the conservative number — so the bundle could exceed the budget the figures describe.
+Short-word text (JSON keys, YAML, identifier lists) is where the two disagree most, up to 40%.
+
 <br />
 
 ## Features
